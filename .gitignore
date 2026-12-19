@@ -1,0 +1,31 @@
+# Maxfiy sozlamalar (API kalitlar GitHub'ga ketmasligi uchun)
+.env
+.env.local
+.env.*.local
+
+# Node / NestJS
+node_modules/
+.pnpm-store/
+dist/
+build/
+coverage/
+*.log
+npm-debug.log*
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+
+# Android / iOS
+local.properties
+.gradle/
+Pods/
+
+# Muharrirlar va tizim fayllari
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
