@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>MYOFFICE AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--g:#f5c76a;--b:#3b6bff;--bg:#07080d;--p:rgba(18,20,38,.8);--bd:rgba(130,120,255,.32);--t:#f4f4f8;--m:#9aa0b8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:230px 1fr}
+aside{background:#0b0c14;border-right:1px solid #ffffff14;padding:18px 14px;display:flex;flex-direction:column;gap:6px}
+.logo{text-align:center;margin-bottom:14px;color:var(--g)}
+.logo i{display:block;font-style:normal;font-size:20px}
+.logo b{font:700 44px/1 Georgia,serif;display:block}
+.logo strong{letter-spacing:1px;font-size:20px}
+.logo small{display:block;font-size:12px;margin-top:2px}
+nav{display:flex;flex-direction:column;gap:4px}
+nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 12px;border-radius:12px;border:1px solid transparent;background:none;font-size:14px}
+nav button.on{background:linear-gradient(90deg,#f5c76a33,#f5c76a14);border-color:var(--g)}
+nav button.vault.on{background:#3b6bff26;border-color:var(--b)}
+nav em{font-style:normal;font-size:10px;background:#3b6bff;border-radius:6px;padding:2px 6px}
+.user{margin-top:auto;border:1px solid var(--bd);border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;font-size:14px}
+.user .av{width:40px;height:40px;border-radius:50%;background:var(--g);color:#000;display:grid;place-items:center;font-weight:700}
+.user small{color:var(--g);display:block;font-size:11px}
+main{min-width:0;display:flex;flex-direction:column}
+.hero{position:relative}
+.hero img{display:block;width:100%;aspect-ratio:1400/631}
+.hero::after{content:"";position:absolute;inset:0 0 auto;height:24%;background:linear-gradient(#07080dd9,transparent);pointer-events:none}
+.top{position:absolute;z-index:2;inset:14px 16px auto;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pill{background:var(--p);border:1px solid var(--bd);border-radius:16px;padding:10px 16px;display:flex;align-items:center;gap:12px;backdrop-filter:blur(8px)}
+.pill small{display:block;color:var(--m);font-size:12px}
+.right{display:flex;gap:10px;align-items:center}
+.wx b{font-size:20px}
+.wx .sep{width:1px;align-self:stretch;background:#ffffff26}
+.ic{width:46px;height:46px;border-radius:14px;background:var(--p);border:1px solid var(--bd);display:grid;place-items:center;font-size:20px;position:relative}
+.ic span{position:absolute;top:-6px;right:-4px;background:#ef4444;border-radius:50%;width:18px;height:18px;font-size:11px;display:grid;place-items:center}
+.hot{position:absolute;left:49.2%;top:62.3%;width:9.7%;height:6.2%;background:none;border:0;border-radius:8px;z-index:2}
+.hot:hover,.hot:focus-visible{box-shadow:0 0 0 2px var(--b),0 0 18px var(--b)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:14px 16px}
+.cards button{display:flex;align-items:center;gap:14px;text-align:left;background:var(--p);border:1px solid var(--bd);border-radius:16px;padding:12px;font-size:15px;font-weight:600}
+.cards small{display:block;color:var(--m);font-weight:400;font-size:12px;margin-top:2px}
+.th{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-size:28px;flex:none}
+.cards .go{margin-left:auto;color:var(--m)}
+footer{display:flex;justify-content:space-between;padding:12px 24px;color:var(--m);font-size:13px;border-top:1px solid #ffffff14}
+footer .ok{color:var(--t)}footer .ok::before{content:"● ";color:#22c55e}
+.ov{position:fixed;inset:0;background:#000000b3;display:none;place-items:center;z-index:9;padding:16px}
+.ov.on{display:grid}
+.box{background:#10121f;border:1px solid var(--bd);border-radius:20px;width:100%;max-width:420px;padding:20px;max-height:90%;display:flex;flex-direction:column;gap:12px}
+.box h3{margin:0;display:flex;justify-content:space-between;align-items:center}
+.box h3 button{background:none;border:0;font-size:20px}
+.note{color:var(--m);font-size:12px;margin:0}
+.box input{width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:#fff;font-size:16px}
+.btn{background:var(--b);border:0;border-radius:12px;padding:12px;font-size:15px;color:#fff}
+.file{padding:12px;border-radius:10px;background:#ffffff0d;font-size:14px}
+#msgs{overflow:auto;display:flex;flex-direction:column;min-height:180px;max-height:50vh}
+.m{max-width:85%;padding:10px 14px;margin:4px 0;border-radius:14px;font-size:14px;line-height:1.4}
+.u{align-self:flex-end;background:var(--b)}.a{align-self:flex-start;background:#1e232b}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e232b;border:1px solid var(--bd);padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:10}
+#toast.on{opacity:1}
+@media(max-width:860px){
+.app{grid-template-columns:1fr}
+aside{flex-direction:row;padding:10px;overflow-x:auto;border-right:0;border-bottom:1px solid #ffffff14;align-items:center}
+.logo,.user{display:none}
+nav{flex-direction:row}nav button{white-space:nowrap;width:auto;padding:9px 12px}
+.top{position:static;flex-wrap:wrap;padding:12px 12px 0}
+.hero::after{display:none}
+.pill.gr{flex:1 1 100%}
+.cards{grid-template-columns:1fr 1fr;padding:12px}
+.th{width:44px;height:44px;font-size:22px}
+.cards .go{display:none}
+footer{padding:12px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+<div class="logo"><i>♛</i><b>M</b><strong>MYOFFICE AI</strong><small>Your Smart Assistant</small></div>
+<nav id="nav"></nav>
+<div class="user"><div class="av">M</div><div>Mirjaxon aka<small>Premium User ♛</small></div></div>
+</aside>
+<main>
+<div class="hero">
+<div class="top">
+<div class="pill gr"><span style="font-size:22px">🎙️</span><div><b>Assalomu alaykum, <span style="color:var(--g)">Mirjaxon aka!</span></b><small>Bugun siz uchun nimalar qilay? 💜</small></div></div>
+<div class="right">
+<div class="pill wx"><span style="font-size:26px">⛅</span><div><b>+12°C</b><small>📍 Toshkent</small></div><div class="sep"></div><div><b id="clk">--:--</b><small id="dt"></small></div></div>
+<button class="ic" id="bell" aria-label="Bildirishnomalar">🔔<span>2</span></button>
+<button class="ic" id="gear" aria-label="Sozlamalar">⚙️</button>
+</div>
+</div>
+<img src="hero.jpg" alt="MYOFFICE AI virtual ofis">
+<button class="hot" id="open" aria-label="My Vault ochish"></button>
+</div>
+<div class="cards" id="cards"></div>
+<footer><span>MYOFFICE AI &nbsp;•&nbsp; Always with you ♡</span><span class="ok">Tizim faol</span></footer>
+</main>
+</div>
+
+<div class="ov" id="vault"><div class="box">
+<h3>🔒 My Vault <button data-x>✕</button></h3>
+<div id="lock"><p class="note">Shaxsiy seyf. Demo uchun PIN: 1234</p><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN kiriting"><p class="note" id="err" style="color:#f87171"></p><button class="btn" id="unl" style="width:100%">Ochish</button></div>
+<div id="files" style="display:none;flex-direction:column;gap:8px"><div class="file">📄 Shartnoma.pdf</div><div class="file">📊 Hisob-faktura.xlsx</div><div class="file">📝 Rejalar.docx</div><p class="note">Bu namunaviy ro’yxat. Haqiqiy ilovada hujjatlar shifrlanib saqlanadi.</p></div>
+</div></div>
+
+<div class="ov" id="chat"><div class="box">
+<h3>👩‍💼 AI Kotib <button data-x>✕</button></h3>
+<div id="msgs"></div>
+<form id="f" style="display:flex;gap:8px"><input id="in" placeholder="Xabar yozing..." autocomplete="off"><button class="btn" style="width:48px">➤</button></form>
+<p class="note">Demo: javoblar simulyatsiya. Haqiqiy ilovada OpenAI javob beradi.</p>
+</div></div>
+<div id="toast"></div>
+
+<script>
+function $(i){return document.getElementById(i)}
+var N=[['🏠','Bosh sahifa'],['👩‍💼','AI Kotib'],['🌐','Tarjimon'],['🧑‍🎨','Avatar Studio'],['🧸','Kids Mode','NEW'],['🎮','Game Studio'],['🔒','My Vault','v'],['📁','Fayllar'],['📝','Eslatmalar'],['📅','Kalendar'],['🧮','Hisoblagich'],['⚙️','Sozlamalar']];
+var C=[['🏔️','So’nggi fayllar','3 ta yangi fayl','linear-gradient(135deg,#4b6fa8,#1d2b4a)'],['👦','Ta’lim rejimi','Bolalar uchun','linear-gradient(135deg,#f5a45a,#7a3b1d)'],['🎮','O’yinlar','Bilim va zabava','linear-gradient(135deg,#7c5cff,#2a1d6e)'],['📊','Statistika','Bugungi faollik','linear-gradient(135deg,#22c55e,#0b3b5e)']];
+var toastT;function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove('on')},1800)}
+function act(i){document.querySelectorAll('#nav button').forEach(function(b,j){b.classList.toggle('on',j===i)})}
+function openV(){$('vault').classList.add('on');act(6)}
+N.forEach(function(n,i){var b=document.createElement('button');if(n[2]==='v')b.className='vault';b.innerHTML='<span>'+n[0]+'</span>'+n[1]+(n[2]==='NEW'?' <em>NEW</em>':'');b.onclick=function(){act(i);if(i===0)return;if(i===1)$('chat').classList.add('on');else if(i===6)openV();else toast(n[1]+': tez orada qo’shiladi')};$('nav').appendChild(b)});
+act(0);
+C.forEach(function(c){var b=document.createElement('button');b.innerHTML='<div class="th" style="background:'+c[3]+'">'+c[0]+'</div><div>'+c[1]+'<small>'+c[2]+'</small></div><span class="go">›</span>';b.onclick=function(){toast(c[1]+': tez orada qo’shiladi')};$('cards').appendChild(b)});
+$('open').onclick=openV;
+$('bell').onclick=function(){toast('2 ta yangi bildirishnoma')};
+$('gear').onclick=function(){toast('Sozlamalar: tez orada qo’shiladi')};
+document.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){document.querySelectorAll('.ov').forEach(function(o){o.classList.remove('on')});act(0)}});
+$('unl').onclick=function(){if($('pin').value==='1234'){$('lock').style.display='none';$('files').style.display='flex'}else{$('err').textContent='PIN noto’g’ri'}};
+var M=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'],W={Mon:'Dushanba',Tue:'Seshanba',Wed:'Chorshanba',Thu:'Payshanba',Fri:'Juma',Sat:'Shanba',Sun:'Yakshanba'};
+function tick(){var d=new Date(),o={timeZone:'Asia/Tashkent'};$('clk').textContent=d.toLocaleTimeString('en-GB',Object.assign({hour:'2-digit',minute:'2-digit'},o));var p={};new Intl.DateTimeFormat('en-US',Object.assign({day:'numeric',month:'numeric',weekday:'short'},o)).formatToParts(d).forEach(function(x){p[x.type]=x.value});$('dt').textContent=p.day+' '+M[p.month-1]+', '+W[p.weekday]}
+tick();setInterval(tick,20000);
+var R=['Yaxshi, buni vazifalar ro’yxatiga qo’shdim. Ertaga ertalab eslatib qo’yaymi?','Tushundim. Avval eng muhimini hal qilamiz, qolganini ketma-ket rejalashtiramiz.','Bugungi kun uchun uchta asosiy ishni belgilab beray?'],n=0;
+function add(t,c){var d=document.createElement('div');d.className='m '+c;d.textContent=t;$('msgs').appendChild(d);$('msgs').scrollTop=1e6;return d}
+add('Assalomu alaykum, Mirjaxon aka! Bugun nima qilamiz?','a');
+$('f').onsubmit=function(e){e.preventDefault();var v=$('in').value.trim();if(!v)return;$('in').value='';add(v,'u');var w=add('…','a');setTimeout(function(){w.textContent=R[n++%R.length]},800)};
+</script>
+</body>
+</html>
